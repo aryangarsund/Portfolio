@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aryan Garsund</title>
+<meta name="description" content="Aryan Garsund is co-founder and COO of Audge, the independent AI agent oversight platform. Explore the island of everything he’s built, and shoot some hoops.">
+<meta property="og:title" content="Aryan Garsund">
+<meta property="og:description" content="Aryan Garsund is co-founder and COO of Audge, the independent AI agent oversight platform. Explore the island of everything he’s built, and shoot some hoops.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#45cdd2">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-16 -16 32 32'%3E%3Cg fill='none' stroke='%23062b36' stroke-width='2'%3E%3Ccircle r='14' fill='%23f4793a'/%3E%3Cpath d='M-14 0h28M0-14v28M-10-10q8 10 0 20M10-10q-8 10 0 20'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Gabarito:wght@600;800&display=swap">
+<style>
+/* Island city: turquoise sea, sand, hard-court orange. At night the windows light up. */
+:root{color-scheme:light dark;--sea:light-dark(#45cdd2,#06404d);--shoal:light-dark(#8ce4e2,#0c5866);--paper:light-dark(#fff,#071c23);--sand:light-dark(#ffdd86,#123540);--court:light-dark(#f78d4a,#8c3b12);--ink:light-dark(#062b36,#eefaf9);--soft:light-dark(#2c525d,#b4d0d3);--line:light-dark(#062b3633,#eefaf933);--link:light-dark(#b23c05,#ffa66e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--sea);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,summary,.yr{font-family:Gabarito,Figtree,system-ui,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,6vw,64px);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(32px,4.4vw,48px);font-weight:800;letter-spacing:-.015em}
+h3{font-size:23px;font-weight:600}
+p{margin:0;max-width:64ch;text-wrap:pretty}
+a{color:inherit;text-underline-offset:3px}
+a:focus-visible,button:focus-visible,summary:focus-visible,canvas:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:6px}
+.band{padding:clamp(44px,6.5vw,92px) max(5vw,16px)}.band>*{max-width:1180px;margin-inline:auto}
+.soft{color:var(--soft)}ul{margin:0;padding:0;list-style:none}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:12px;border:2px solid var(--ink);background:none;color:var(--ink);font:600 16px Figtree,sans-serif;text-decoration:none;cursor:pointer}
+.btn.main{background:var(--ink);color:light-dark(#fff,#062b36)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{display:flex;gap:4px 20px;align-items:center;padding:10px max(5vw,16px);background:var(--sea);overflow-x:auto;scrollbar-width:none;font-weight:600;font-size:16px}
+nav a{flex:none;text-decoration:none;display:flex;align-items:center;min-height:44px}nav a:hover{text-decoration:underline}
+nav a:first-child{font:800 20px Gabarito,sans-serif;margin-right:auto;padding-right:14px}
+@media(min-width:900px){nav{position:sticky;top:0;z-index:5}}
+.hero{background:var(--sea);padding:clamp(12px,2.5vw,32px) max(5vw,16px) clamp(20px,3vw,44px);overflow:hidden}
+.hero>div{max-width:1240px;margin:auto;display:grid;gap:8px 24px;align-items:center}
+.hero p{font-size:clamp(17px,1.7vw,20px);margin:14px 0 20px;max-width:46ch}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+@media(min-width:960px){.hero>div{grid-template-columns:minmax(0,5fr) minmax(0,8fr)}.city{margin-top:0}}
+.city{position:relative;margin:26px -14px 0}.city>svg{display:block;width:100%;height:auto;overflow:visible}
+.tag{position:absolute;transform:translate(-50%,-100%);background:light-dark(#fff,#eefaf9);color:#062b36;font:600 14px/1 Figtree,sans-serif;padding:7px 9px;border-radius:8px;text-decoration:none;white-space:nowrap;box-shadow:0 2px 0 #062b3640;transition:transform .18s}
+.tag::after{content:"";position:absolute;left:50%;top:100%;margin-left:-5px;border:5px solid transparent;border-top-color:light-dark(#fff,#eefaf9);border-bottom:0}
+.tag:hover,.tag.on{background:#062b36;color:#fff;transform:translate(-50%,calc(-100% - 6px))}.tag:hover::after,.tag.on::after{border-top-color:#062b36}
+@media(max-width:560px){.tag{font-size:13px;padding:5px 6px}}
+/* building faces: light comes from the left */
+.t{fill:light-dark(color-mix(in oklab,var(--c),white 42%),color-mix(in oklab,var(--c),#0a3440 45%))}
+.l{fill:light-dark(var(--c),color-mix(in oklab,var(--c),#0a3440 58%))}
+.r{fill:light-dark(color-mix(in oklab,var(--c),#0a4a5a 34%),color-mix(in oklab,var(--c),#051c24 76%))}
+.w{fill:light-dark(#0f6f7d,#ffdc85)}.w.off{fill:light-dark(#2f97a1,#0b3b48)}
+.shade{fill:#062b36;opacity:.2}.white{fill:light-dark(#fff,#dff3f2)}.ink{fill:#062b36}
+.ln{fill:none;stroke:light-dark(#fff,#ffe9d8);stroke-width:2}.pole{fill:none;stroke:light-dark(#062b36,#9cc4c8);stroke-width:3;stroke-linecap:round}
+.leaf{fill:none;stroke:light-dark(#1d8a4e,#1f7a56);stroke-width:4;stroke-linecap:round}.trunk{fill:none;stroke:light-dark(#9b6a3c,#5d4a38);stroke-width:4}
+.lot{cursor:pointer}.lot>g{transition:transform .18s}.lot:hover>g,.lot.on>g{transform:translateY(-7px)}
+.car1{animation:c1 9s linear infinite}.car2{animation:c2 12s linear infinite}.car3{animation:c2 10s -4s linear infinite}.car4{animation:c1 13s -7s linear infinite}
+.sway,.stick,.eye,.beat,.wv{transform-box:fill-box}.sway{transform-origin:50% 100%;animation:sway 3.4s ease-in-out infinite alternate}.stick{transform-origin:50% 100%;animation:stick 2.6s ease-in-out infinite}
+.eye{transform-origin:center;animation:blink 4.2s infinite}.beat{transform-origin:center;animation:beat 1.4s ease-in-out infinite alternate}
+.wv{animation:wv 4s ease-in-out infinite alternate}.wv:nth-child(even){animation-delay:-2s}.cloud{animation:cloud 46s linear infinite;fill:light-dark(#fff,#1f6674)}.cloud.c2{animation-duration:64s;animation-delay:-30s}.cloud.c3{animation-duration:54s;animation-delay:-14s}
+.birds{animation:birds 26s linear infinite}.birds path{fill:none;stroke:light-dark(#062b36,#b4d0d3);stroke-width:2.5;stroke-linecap:round;transform-box:fill-box;transform-origin:center;animation:flap .5s ease-in-out infinite alternate}
+.flap{fill:none;stroke:#062b36;stroke-width:1.5}
+.w{transition:fill .5s}
+.paused *,.paused *::before,.paused *::after{animation-play-state:paused!important}
+@keyframes sway{from{transform:rotate(-3deg)}to{transform:rotate(4deg)}}@keyframes stick{0%,100%{transform:rotate(-16deg)}30%{transform:rotate(18deg)}55%{transform:rotate(18deg)}70%{transform:rotate(-4deg)}}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}@keyframes beat{to{transform:scale(1.35)}}
+@keyframes wv{to{transform:translate(16px,3px)}}@keyframes cloud{from{transform:translateX(-300px);opacity:0}12%,88%{opacity:1}to{transform:translateX(300px);opacity:0}}[data-b] svg{overflow:visible}@keyframes birds{from{transform:translate(430px,40px)}to{transform:translate(-520px,-60px)}}@keyframes flap{to{transform:scaleY(-.35)}}
+.tag.play{background:#062b36;color:#fff}.tag.play::after{border-top-color:#062b36}
+#roll{position:fixed;left:0;bottom:-7px;width:26px;height:26px;z-index:6;pointer-events:none}
+@keyframes c1{to{transform:translate(-281.6px,140.8px)}}@keyframes c2{from{transform:translate(-281.6px,140.8px)}to{transform:none}}
+</style>
+<nav aria-label="Main"><a href="#top">Aryan Garsund</a><a href="#audge">Audge</a><a href="#built">Projects</a><a href="#experience">Experience</a><a href="#hoops">Hoops</a><a href="#thinking">Thinking</a><a href="#contact">Contact</a></nav>
+<header class="hero" id="top"><div>
+  <div>
+    <h1>I’m Aryan. I learn best by building.</h1>
+    <p>I joined my first startup at 10, making games for kids my own age. Today I’m co-founder and COO of Audge, which helps businesses oversee their AI agents. I live in Dubai, and this island is everything I’ve built so far.</p>
+    <div class="acts"><a class="btn main" href="#audge">See what I’m building</a><a class="btn" href="#contact">Get in touch</a></div>
+  </div>
+  <div class="city" id="city"></div>
+</div></header>
+
+<script>
+// Isometric drawing kit. Units are grid squares; every lot is 4 x 4.
+const U=22,pt=(x,y,z=0)=>[(x-y)*U,(x+y)*U/2-z*U];
+const poly=(ps,cls,st='')=>`<polygon class="${cls}" style="${st}" points="${ps.map(p=>pt(...p).map(n=>n.toFixed(1)).join()).join(' ')}"/>`;
+const T=(z,x,y,w,d,cls,st)=>poly([[x,y,z],[x+w,y,z],[x+w,y+d,z],[x,y+d,z]],cls,st);
+const L=(y,x,z,w,h,cls,st)=>poly([[x,y,z],[x+w,y,z],[x+w,y,z+h],[x,y,z+h]],cls,st);
+const R=(x,y,z,d,h,cls,st)=>poly([[x,y,z],[x,y+d,z],[x,y+d,z+h],[x,y,z+h]],cls,st);
+const box=(x,y,z,w,d,h,c)=>`<g class="b" style="--c:${c}">${L(y+d,x,z,w,h,'l')}${R(x+w,y,z,d,h,'r')}${T(z+h,x,y,w,d,'t')}</g>`;
+const shade=(x,y,w,d,l=.8)=>poly([[x+w,y,.02],[x+w+l,y-.3,.02],[x+w+l,y+d-.3,.02],[x+w,y+d,.02]],'shade');
+const line=(ps,cls)=>`<polyline class="${cls}" points="${ps.map(p=>pt(...p).join()).join(' ')}"/>`;
+const ring=(x,y,z,r,a=0,b=Math.PI*2)=>Array.from({length:25},(_,i)=>{const t=a+(b-a)*i/24;return[x+r*Math.cos(t),y+r*Math.sin(t),z]});
+const dot=(x,y,z,r,st)=>{const[a,b]=pt(x,y,z);return`<circle cx="${a}" cy="${b}" r="${r}" style="${st}"/>`};
+// a grid of windows on both visible walls of a block; some are off
+const wins=(x,y,z,w,d,h,n,m)=>{let s='';const cw=w/n,cd=d/n,ch=h/m;for(let r=0;r<m;r++)for(let i=0;i<n;i++){const o=(i*5+r*3)%4==0?' off':'',q=(i*3+r*7)%3==0?' off':'';s+=L(y+d,x+cw*(i+.22),z+ch*(r+.25),cw*.56,ch*.5,'w'+o)+R(x+w,y+cd*(i+.22),z+ch*(r+.25),cd*.56,ch*.5,'w'+q)}return s};
+const palm=(x,y,h=1.5)=>{const[a,b]=pt(x,y),c=b-h*U;return`<g class="sway"><path class="trunk" d="M${a} ${b}q4 ${-h*11} 1 ${-h*U}"/><path class="leaf" d="M${a+1} ${c}q-9 -9 -17 2M${a+1} ${c}q-5 -13 -13 -11M${a+1} ${c}q9 -9 17 2M${a+1} ${c}q5 -13 13 -11M${a+1} ${c}q-7 0 -10 10M${a+1} ${c}q7 0 10 10"/></g>`};
+const beat=x=>`<g class="beat">${x}</g>`;
+// the crane arm at angle a, and the ball's loop on the court (t from 0 to 1)
+const jib=(x,y,a)=>{const f=(q,z)=>pt(x+3.44+Math.cos(a)*q,y+.74+Math.sin(a)*q,z).map(n=>n.toFixed(1)).join(' ');return`M${f(-1.7,6)}L${f(3.2,6)}L${f(0,6.9)}L${f(-1.7,6)}M${f(2.5,6)}L${f(2.5,4.8)}`};
+const shot=(x,y,t)=>{if(t<.45){const u=t/.45;return pt(x+2.9-.9*u,y+2.9-2*u,.25+1.85*u+6*u*(1-u))}if(t<.56)return pt(x+2,y+.9,2.1-1.85*(t-.45)/.11);const v=(t-.56)/.44;return pt(x+2+.9*v,y+.9+2*v,.25+Math.abs(Math.sin(v*9.42))*.8*(1-v))};
+const C={w:'#f4fbfa',o:'#f4793a',y:'#ffc531',p:'#ff9c93',s:'#1693a0'};
+
+// name, height, drawing. (x,y) is the back corner of the lot.
+const B={
+ audge:[8.7,(x,y)=>shade(x+.6,y+.6,2.8,2.8)+[[.6,0,2.8,3],[.9,3,2.2,2.6],[1.2,5.6,1.6,1.7]].map(([o,z,w,h])=>box(x+o,y+o,z,w,w,h,C.w)+wins(x+o,y+o,z,w,w,h,w>2?4:3,w>2?4:2)).join('')+line([[x+2,y+2,7.3],[x+2,y+2,8.5]],'pole')+beat(dot(x+2,y+2,8.5,5,'fill:#f4793a'))],
+ foresee:[6.6,(x,y)=>shade(x+.5,y+.8,2.4,2.6)+box(x+.5,y+.8,0,2.4,2.6,2.2,C.y)+wins(x+.5,y+.8,0,2.4,2.6,2.2,3,2)+[2.2,3.3].map(z=>[[.55,.85],[2.6,.85],[.55,3.1],[2.6,3.1]].map(([a,b])=>box(x+a,y+b,z,.25,.25,.95,C.o)).join('')+box(x+.5,y+.8,z+.95,2.4,2.6,.15,C.y)).join('')+box(x+3.3,y+.6,0,.28,.28,6,C.o)+`<path class="pole jib" data-x="${x}" data-y="${y}" d="${jib(x,y,1.57)}"/>`],
+ habita:[4.9,(x,y)=>shade(x+.6,y+.6,2.8,2.8)+box(x+.6,y+.6,0,2.8,2.8,4.1,C.p)+wins(x+.6,y+.6,0,2.8,2.8,4.1,4,5)+[.85,1.75,2.65].map(a=>poly([[x+a,y+.9,4.55],[x+a+.6,y+.9,4.2],[x+a+.6,y+3.1,4.2],[x+a,y+3.1,4.55]],'','fill:#0d5b69;stroke:#8ce4e2;stroke-width:1')).join('')],
+ assist:[4.9,(x,y)=>shade(x+.8,y+.8,2.4,2.4)+box(x+.8,y+.8,0,2.4,2.4,1.7,C.s)+L(y+3.2,x+1.6,0,.8,1.1,'white')+R(x+3.2,y+1.2,.5,1.6,.6,'w')+box(x+1,y+1,1.7,2,2,1.9,C.w)+L(y+3,x+1.2,2,1.6,1.3,'ink')+L(y+3,x+1.45,2.65,.35,.35,'eye','fill:#ffdc85')+L(y+3,x+2.2,2.65,.35,.35,'eye','fill:#ffdc85')+L(y+3,x+1.6,2.2,.8,.13,'','fill:#ffdc85')+R(x+3,y+1.4,2.2,1.2,.9,'w')+line([[x+2,y+2,3.6],[x+2,y+2,4.5]],'pole')+beat(dot(x+2,y+2,4.6,5,'fill:#f4793a'))],
+ tycoon:[4.5,(x,y)=>{const[a,b]=pt(x+2.7,y+2.5,2.3);return shade(x+.5,y+.5,3,3,.45)+box(x+.5,y+.5,0,3,3,2.3,C.o)+wins(x+.5,y+.5,0,3,3,2.3,5,2)+box(x+.7,y+.7,2.3,1.5,1.5,1.7,C.w)+wins(x+.7,y+.7,2.3,1.5,1.5,1.7,2,2)+`<path d="M${a-20} ${b}a20 20 0 0 1 40 0a20 9 0 0 1 -40 0" style="fill:light-dark(#8ce4e2,#ffdc85)"/><path d="M${a-13} ${b-8}a16 16 0 0 1 10 -8" style="fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round"/>`}],
+ aprendo:[5,(x,y)=>shade(x+2.1,y+.5,1.5,3.1,.4)+box(x+.4,y+.4,0,1.5,1.5,1.4,C.p)+box(x+2.1,y+.4,0,1.5,1.5,1.4,C.y)+box(x+.4,y+2.1,0,1.5,1.5,1.4,C.s)+box(x+2.1,y+2.1,0,1.5,1.5,1.4,C.o)+L(y+3.6,x+.8,.35,.7,.7,'white')+L(y+3.6,x+2.5,.35,.7,.7,'white')+R(x+3.6,y+2.5,.35,.7,.7,'white')+R(x+3.6,y+.8,.35,.7,.7,'white')+box(x+1.1,y+1.1,1.4,1.8,1.8,1.1,C.w)+dot(x+2.55,y+2.5,2.5,4,'fill:#ffc531')+`<g class="stick">${line([[x+1.9,y+1.9,2.5],[x+1.9,y+1.9,4]],'pole')+dot(x+1.9,y+1.9,4.2,10,'fill:#f4793a')+dot(x+1.78,y+1.9,4.35,3,'fill:#ffd9c2')}</g>`],
+ learn:[4.2,(x,y)=>shade(x+.5,y+1,3,2,.4)+box(x+.5,y+1,0,3,2,2.6,C.w)+L(y+3,x+.7,.3,2.6,2,'ink')+poly([[x+1.65,y+3,.8],[x+2.5,y+3,1.3],[x+1.65,y+3,1.85]],'beat','fill:#ffc531')+R(x+3.5,y+1.3,.4,1.4,.7,'w')+R(x+3.5,y+1.3,1.5,1.4,.7,'w off')+box(x+.8,y+1.2,2.6,2.2,1.5,.38,C.s)+box(x+1,y+1.3,2.98,2.1,1.4,.34,C.y)+box(x+.9,y+1.3,3.32,1.9,1.3,.34,C.p)],
+ hoops:[3.4,(x,y)=>T(.03,x+.2,y+.2,3.6,3.6,'','fill:light-dark(#f4793a,#b04c17)')+line([[x+.4,y+.4,.04],[x+3.6,y+.4,.04],[x+3.6,y+3.6,.04],[x+.4,y+3.6,.04],[x+.4,y+.4,.04]],'ln')+line([[x+1.4,y+.4,.04],[x+1.4,y+1.9,.04],[x+2.6,y+1.9,.04],[x+2.6,y+.4,.04]],'ln')+line(ring(x+2,y+1.9,.04,.6,0,Math.PI),'ln')+line(ring(x+2,y+.8,.04,1.5,0,Math.PI).concat(),'ln')+line([[x+2,y+.3],[x+2,y+.3,2.4]],'pole')+L(y+.55,x+1.35,1.9,1.3,1,'white','stroke:#062b36;stroke-width:1.5')+L(y+.56,x+1.75,2,.5,.4,'','fill:none;stroke:#f4793a;stroke-width:2')+line(ring(x+2,y+.9,2,.3),'pole')+`<circle class="shot" data-x="${x}" data-y="${y}" r="6" cx="${pt(x+2.9,y+2.9)[0]}" cy="${pt(x+2.9,y+2.9,.25)[1]}" style="fill:#ffc531;stroke:#062b36;stroke-width:1.5"/>`],
+ next:[3.3,(x,y)=>T(.03,x+.2,y+.2,3.6,3.6,'','fill:light-dark(#7ccb6a,#1f5a43)')+T(.04,x+1.5,y+2.4,1,1.4,'','fill:light-dark(#fff1c9,#6f7a6c)')+shade(x+1.4,y+1.4,1.2,1.2,.6)+box(x+1.4,y+1.4,0,1.2,1.2,2,C.o)+box(x+1.3,y+1.3,2,1.4,1.4,.25,C.y)+L(y+2.6,x+1.6,1.4,.8,.16,'ink')+L(y+2.6,x+1.65,.45,.7,.55,'white')+`<g class="beat">${L(y+2,x+1.4,2.65,1.2,.75,'white','stroke:#062b36;stroke-width:1.5')+line([[x+1.4,y+2,3.4],[x+2,y+2,2.98],[x+2.6,y+2,3.4]],'flap')}</g>`]
+};
+const lot=(x,y)=>box(x,y,0,4,4,.02,'#fff1c9');
+const solo=k=>{const h=B[k][0],top=44-h*U-14;return`<svg viewBox="-96 ${top} 192 ${112-top}" aria-hidden="true">${box(0,0,-.6,4,4,.6,'#ffe9ae')}<g class="bits">${B[k][1](0,0)}</g></svg>`};
+{
+ // column by column, back to front, so cars on the roads sit behind the right buildings
+ const plan=[['audge','Audge'],['habita','Habita'],['aprendo','Aprendo'],['foresee','BuildForesee'],['tycoon','Lab Tycoon'],['hoops','Shoot hoops'],['assist','Assistants'],['learn','Learning app'],['next','Contact']];
+ const go={next:'contact'},el=document.getElementById('city'),vx=-372,vy=-160,vw=744,vh=528;
+ const car=(c,cls,x)=>`<g class="${cls}">${box(x,.2,.05,.36,.8,.26,c)}${box(x+.04,.38,.31,.28,.4,.2,'#f4fbfa')}</g>`;
+ const cloud=(c,y,z)=>`<g class="cloud ${c}"><path transform="translate(0 ${y}) scale(${z})" d="M-40 0a14 14 0 0 1 6 -27a22 22 0 0 1 40 -8a17 17 0 0 1 27 12a12 12 0 0 1 4 23z"/></g>`;
+ let s=`<ellipse cx="0" cy="168" rx="392" ry="206" style="fill:var(--shoal)"/>`+cloud('',-104,.9)+cloud('c2',-50,1.25)+cloud('c3',10,.8)+box(-1,-1,-.7,16,16,.7,'#ffe09a')+T(.01,0,0,14,14,'','fill:light-dark(#5b8790,#0b2a34)');
+ for(const a of[4.5,9.5])s+=`<g style="fill:none;stroke:light-dark(#fff,#8fb3b8);stroke-width:1.5;stroke-dasharray:7 8;opacity:.8">${line([[a,0],[a,14]],'').replace('class=""','')}${line([[0,a],[14,a]],'').replace('class=""','')}</g>`;
+ let tags='';
+ plan.forEach(([k,n],i)=>{const x=(i/3|0)*5,y=i%3*5;
+  if(i==3)s+=car(C.y,'car1',4.05)+car(C.p,'car3',4.6);if(i==6)s+=car(C.o,'car2',9.6)+car(C.s,'car4',9.05);
+  s+=lot(x,y)+`<g class="lot" data-k="${k}"><g>${B[k][1](x,y)}</g></g>`;
+  if('audge habita foresee'.includes(k))s+=palm(x+3.7,y+3.7,1.3);
+  const[a,b]=pt(x+2,y+2,B[k][0]+.35);tags+=`<a class="tag${k=='hoops'?' play':''}" data-k="${k}" href="#${go[k]||k}" style="left:${(a-vx)/vw*100}%;top:${(b-vy)/vh*100}%">${n}</a>`});
+ s+=palm(-.5,13.5)+palm(-.5,8.2,1.2)+palm(6.8,14.5,1.6)+palm(14.5,11.8,1.6)+palm(14.5,4.4,1.3)+palm(1.8,14.6,1.2);
+ s+=`<g class="boat" transform="translate(-290 300)"><g><path d="M-30 0h62l-12 17h-40z" style="fill:#f4793a"/><path d="M-2 -2v-50q30 18 28 50z" style="fill:light-dark(#fff,#dff3f2)"/><path d="M-6 -2v-40q-20 18 -20 40z" style="fill:#ffc531"/></g></g><g style="fill:none;stroke:light-dark(#fff,#4fb3bb);stroke-width:3;stroke-linecap:round;opacity:.75">${['-340 350q10 -7 20 0t20 0t20 0','262 330q10 -7 20 0t20 0','-340 40q10 -7 20 0t20 0','250 10q10 -7 20 0t20 0t20 0','300 360q8 -6 16 0t16 0','-120 360q8 -6 16 0t16 0'].map(d=>`<path class="wv" d="M${d}"/>`).join('')}</g><g class="birds"><path d="M0 0q7 -9 13 0q6 -9 13 0"/><path d="M34 14q6 -8 11 0q5 -8 11 0"/><path d="M30 -14q6 -8 11 0q5 -8 11 0"/></g>`;
+ el.innerHTML=`<svg viewBox="${vx} ${vy} ${vw} ${vh}" role="img" aria-label="An island city. Each building stands for one of Aryan’s projects.">${s}</svg>${tags}`;
+ const lit=(e,on)=>{const k=e.target.closest('[data-k]')?.dataset.k;if(k)el.querySelectorAll(`[data-k=${k}]`).forEach(n=>n.classList.toggle('on',on))};
+ el.addEventListener('pointerover',e=>lit(e,true));el.addEventListener('pointerout',e=>lit(e,false));
+ el.addEventListener('focusin',e=>lit(e,true));el.addEventListener('focusout',e=>lit(e,false));
+ el.addEventListener('click',e=>{const g=e.target.closest('.lot');if(g)el.querySelector(`a[data-k=${g.dataset.k}]`).click()});
+}
+</script>
+
+<style>
+#audge{background:var(--paper)}
+.lead{display:grid;gap:20px 56px;align-items:center}.lead svg{width:min(100%,270px);display:block;margin:auto}
+@media(min-width:760px){.lead{grid-template-columns:minmax(0,4fr) minmax(0,7fr)}}
+[data-b=audge]{background:var(--sea);border-radius:22px;padding:26px}.lead p{margin-top:14px}.lead .acts{margin-top:22px}
+.walk{position:relative;height:64px;margin-top:clamp(20px,3vw,36px);overflow:hidden}.walk svg{position:absolute;bottom:-3px;left:12.5%;width:50px;margin-left:-25px;animation:walk 12s ease-in-out infinite}
+.leg{stroke:var(--ink);stroke-width:6;stroke-linecap:round;transform-box:fill-box;transform-origin:50% 0;animation:leg .32s ease-in-out infinite alternate}.leg.two{animation-direction:alternate-reverse}.bulb{fill:#e8430c;animation:bulb 12s infinite}
+@keyframes walk{0%{left:-6%}6%,16%{left:12.5%}26%,38%{left:37.5%}48%,60%{left:62.5%}70%,90%{left:87.5%}100%{left:108%}}@keyframes leg{from{transform:rotate(22deg)}to{transform:rotate(-22deg)}}@keyframes bulb{0%,70%{fill:#e8430c}76%,100%{fill:#22a65a}}
+.steps li{animation:hi 12s infinite}.steps li:nth-child(1){animation-delay:.5s}.steps li:nth-child(2){animation-delay:3s}.steps li:nth-child(3){animation-delay:5.6s}.steps li:nth-child(4){animation-delay:8.3s}@keyframes hi{0%,24%,100%{box-shadow:inset 0 0 0 var(--ink)}3%,19%{box-shadow:inset 0 6px 0 var(--ink)}}
+@media(max-width:819px){.walk{display:none}.steps{margin-top:clamp(32px,5vw,60px)}}
+.steps{display:grid;gap:3px;border-radius:18px;overflow:hidden}
+.steps li{padding:20px;background:var(--sea)}.steps li:last-child{background:var(--court)}.steps h3{margin-bottom:8px}
+@media(min-width:820px){.steps{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.three{display:grid;gap:30px 48px;margin-top:clamp(32px,5vw,56px)}@media(min-width:760px){.three{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.three h3{margin-bottom:8px}
+</style>
+<section class="band" id="audge">
+  <div class="lead">
+    <div data-b="audge"></div>
+    <div>
+      <h2>Audge keeps humans in control of AI agents</h2>
+      <p>As businesses give AI agents more responsibility, they need to know whether those agents perform reliably, spot failures, and make sure the failures get fixed. Audge is an independent platform that does all three.</p>
+      <p>I started Audge in August 2026 to evaluate and monitor agents. Then I realised there was a bigger problem on the business side: what happens after an agent fails? That question led to our management platform.</p>
+      <div class="acts"><a class="btn main" href="https://audge.ai/">Visit audge.ai</a></div>
+    </div>
+  </div>
+  <div class="walk" aria-hidden="true"><svg viewBox="0 0 48 60"><path class="leg" d="M18 44v12"/><path class="leg two" d="M30 44v12"/><path d="M24 10v-6" style="stroke:var(--ink);stroke-width:3"/><circle class="bulb" cx="24" cy="5" r="5"/><rect x="6" y="11" width="36" height="34" rx="9" style="fill:var(--ink)"/><rect class="eye" x="14" y="21" width="6" height="8" rx="2" style="fill:var(--sea)"/><rect class="eye" x="28" y="21" width="6" height="8" rx="2" style="fill:var(--sea)"/></svg></div>
+  <ol class="steps" style="list-style:none;padding:0">
+    <li><h3>An agent slips</h3>Monitoring evaluates agents in production and catches performance degrading.</li>
+    <li><h3>Someone owns it</h3>Management assigns responsibility, so the failure has a name next to it.</li>
+    <li><h3>Teams fix it together</h3>Engineering, operations and compliance coordinate the remediation in one place.</li>
+    <li><h3>The fix is proven</h3>The improvement is verified before anyone calls the issue resolved.</li>
+  </ol>
+  <div class="three">
+    <div><h3>Before launch</h3><p>Evaluation assesses each agent across 15 dimensions to decide whether it’s ready to deploy.</p></div>
+    <div><h3>My side of it</h3><p>As COO I run sales, customer discovery, partnerships, product strategy, pricing and investor conversations.</p></div>
+    <div><h3>Where we are</h3><p>Built, deployed and tested. We’re pre-revenue and talking to potential customers, partners and investors.</p></div>
+  </div>
+</section>
+
+<style>
+#built{background:var(--sand)}
+.pair{display:grid;gap:36px 56px;margin-top:clamp(28px,4vw,48px)}@media(min-width:900px){.pair{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.job{display:grid;grid-template-columns:clamp(96px,26%,150px) minmax(0,1fr);gap:20px;align-items:end;scroll-margin-top:90px}
+@media(max-width:560px){.job{align-items:start}}.job svg{display:block;width:100%}.job p{margin-top:8px}.job .soft{margin-top:3px;font-weight:500}
+.bench{margin-top:clamp(56px,7vw,92px)}
+.big{display:grid;gap:24px 56px;align-items:center;background:var(--court);border-radius:22px;padding:clamp(22px,4vw,48px);margin-top:28px;scroll-margin-top:90px}
+.big svg{display:block;width:min(100%,280px);margin:auto}.big p{margin-top:12px}.big h3{font-size:clamp(26px,3vw,34px)}
+@media(min-width:760px){.big{grid-template-columns:minmax(0,7fr) minmax(0,4fr)}}
+.notes{display:grid;gap:24px 48px;margin-top:40px}@media(min-width:760px){.notes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.notes>div{border-top:3px solid var(--ink);padding-top:14px}.notes p{margin-top:8px}
+</style>
+<section class="band" id="built">
+  <h2>Earlier ventures</h2>
+  <div class="pair">
+    <article class="job" id="aprendo"><div data-b="aprendo"></div><div><h3>Aprendo</h3><p class="soft">Game developer, 2020–2021</p><p>At 10, I joined this edtech startup and helped a distributed team build, test and release 11 educational games in Scratch. I had one advantage as a developer: I was also the target audience.</p></div></article>
+    <article class="job" id="foresee"><div data-b="foresee"></div><div><h3>BuildForesee</h3><p class="soft">Founder, construction technology</p><p>Small inefficiencies turn into large costs on big construction projects. The idea was to help teams spot delays earlier and make better calls on resources and scheduling.</p></div></article>
+    <article class="job" id="habita"><div data-b="habita"></div><div><h3>Habita</h3><p class="soft">Founder, smart building technology</p><p>Simpler smart building management for property operators: run more efficiently, look after facilities, and use building data to make decisions.</p></div></article>
+    <article class="job" id="assist"><div data-b="assist"></div><div><h3>Personalised AI assistants</h3><p class="soft">Independent project</p><p>Assistants that automate everyday tasks and manage information for one person. This is where my interest in AI agents, and how much we can hand over to them, began.</p></div></article>
+  </div>
+  <div class="bench"><h2>On the workbench</h2>
+    <article class="big" id="tycoon"><div><h3>Employee Lab Tycoon</h3><p>A multiplayer business simulation on Roblox. Players build companies, recruit employees and expand across a virtual city.</p><p>The hard part is the employees: their skills, personalities and traits combine to change how a business performs. I’m using it to explore game economics, behavioural psychology, monetisation, 3D modelling and AI-assisted development.</p></div><div data-b="tycoon"></div></article>
+    <div class="pair" style="grid-template-columns:minmax(0,1fr)"><article class="job" id="learn"><div data-b="learn"></div><div><h3>A social video app just for learning</h3><p class="soft">Side project</p><p>Think Instagram, but every video teaches you something. An AI chatbot is built in, so when a video leaves you with a question, you can ask it right there and keep going.</p></div></article></div>
+    <div class="notes">
+      <div><h3>Protecting what companies know</h3><p>Employees using outside AI tools can expose processes and knowledge that give a business its edge. I’m exploring how organisations can find and manage that risk and still benefit from AI.</p></div>
+      <div><h3>Models that evaluate other agents</h3><p>Could a specialised model judge other AI agents? I’m looking at how to collect the data responsibly, train cost-effectively and run inside enterprise infrastructure.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+#experience{background:var(--paper)}
+.cols{display:grid;gap:44px 72px}@media(min-width:820px){.cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cols h2{margin-bottom:26px}.role+.role{margin-top:28px;padding-top:28px;border-top:1px solid var(--line)}.role p{margin-top:8px}.role .soft{margin-top:3px;font-weight:500}
+.subj{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px;margin-top:18px;border-radius:16px;overflow:hidden;font-weight:600}.subj li{background:var(--shoal);padding:16px}.subj span{display:block;font-weight:400}
+</style>
+<section class="band" id="experience"><div class="cols">
+  <div><h2>Experience</h2>
+    <div class="role"><h3>My Compass Today</h3><p class="soft">Web design and social media intern, July–August 2024</p><p>Designed responsive web pages, created social content, and helped plan and schedule it, working team feedback into each design.</p></div>
+    <div class="role"><h3>Hirerightt</h3><p class="soft">Human resources assistant, July–August 2023</p><p>Sourced and shortlisted candidates on LinkedIn Recruiter and Naukri Gulf, ran first screening calls and wrote reports for hiring managers.</p></div>
+  </div>
+  <div><h2>Education</h2>
+    <div class="role"><h3>Year 12, Dubai</h3><p class="soft">2026–2028 (expected)</p>
+    <ul class="subj"><li>Mathematics<span>A Level</span></li><li>Physics<span>A Level</span></li><li>Economics<span>A Level</span></li><li>Information Technology<span>BTEC Level 3</span></li></ul></div>
+  </div>
+</div></section>
+
+<style>
+#hoops{background:var(--court)}
+.game{margin-top:28px}.game canvas{display:block;width:100%;height:clamp(300px,46vw,440px);border-radius:18px;background:var(--sea);touch-action:none;cursor:crosshair}
+.bar{display:flex;flex-wrap:wrap;gap:6px 26px;align-items:center;margin-top:12px;font-weight:600}.bar b{font:800 26px Gabarito,sans-serif;margin-left:6px;font-variant-numeric:tabular-nums}.bar #say{margin-right:auto}
+.wins{margin-top:clamp(44px,6vw,76px)}.wins>ul{margin-top:18px}.wins>ul>li{display:grid;grid-template-columns:clamp(84px,17vw,190px) minmax(0,1fr);gap:16px;padding:16px 0;border-top:2px solid var(--ink)}
+.yr{font-size:clamp(32px,5.5vw,60px);font-weight:800;line-height:.95}.wins li li+li{margin-top:8px}.wins li li{font-size:18px}
+.more{margin-top:22px;max-width:none}
+</style>
+<section class="band" id="hoops">
+  <div><h2>Basketball taught me to decide under pressure</h2><p style="margin-top:14px">In 2023 I represented the UAE as vice-captain of the U14 boys’ team at the CISCE National Games. I still love the competition and the teamwork. Take a few shots: drag back from the ball and let go.</p></div>
+  <div class="game"><canvas id="court" tabindex="0" role="application" aria-label="Basketball shooting game. Drag back and release to shoot, or use the arrow keys to aim and Space to shoot."></canvas>
+  <div class="bar"><span id="say" aria-live="polite">Drag anywhere to aim. Three in a row and the hoop starts moving.</span><span>Streak<b id="now">0</b></span><span>Your best<b id="best">0</b></span></div></div>
+  <div class="wins"><h2>Achievements</h2><ul>
+    <li><div class="yr">2026</div><ul><li>Co-founded Audge at 16</li></ul></li>
+    <li><div class="yr">2024</div><ul><li>Fourth place, ZEAL Business Youth Summit</li></ul></li>
+    <li><div class="yr">2023</div><ul><li>Vice-captain, UAE U14 boys’ basketball, CISCE National Games</li><li>Third place, InnoMath</li><li>Fifth zonal rank, National Level Abacus and Mental Arithmetic Competition</li></ul></li>
+    <li><div class="yr">2021</div><ul><li>Overall winner, Schneider Electric Sustainability Summer Camp</li></ul></li>
+  </ul>
+  <p class="more">Also: Duke of Edinburgh’s Bronze Award; MPAC Basketball League winner; US Basketball Showcase participant; Trinity College London Grade 5; Best Act, Best Script Writing and Best Sound at Lit Galore; Greece’s delegate at Diplomathon Model United Nations; and three levels of National Level Abacus training.</p></div>
+</section>
+
+<style>
+#thinking{background:var(--paper)}
+details{border-top:2px solid var(--ink)}details:last-of-type{border-bottom:2px solid var(--ink)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;align-items:center;font-size:clamp(22px,2.8vw,30px);font-weight:600;padding:20px 0}summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:18px;height:18px;background:linear-gradient(var(--ink) 0 0) center/100% 3px no-repeat,linear-gradient(var(--ink) 0 0) center/3px 100% no-repeat}details[open] summary::after{background-size:100% 3px,0 0}
+details p{font-size:18px}details p:last-child{padding-bottom:26px}details p+p{margin-top:12px}.ess{margin-top:28px}
+.cur{margin-top:clamp(48px,6vw,80px)}.cur ul{display:grid;gap:26px 48px;margin-top:26px}@media(min-width:760px){.cur ul{grid-template-columns:repeat(6,minmax(0,1fr))}.cur li{grid-column:span 2}.cur li:nth-child(n+4){grid-column:span 3}}.cur p{margin-top:6px}
+</style>
+<section class="band" id="thinking">
+  <h2>How I think</h2>
+  <div class="ess">
+    <details open><summary>Why I changed the direction of Audge</summary><p>When we started Audge, I believed the biggest challenge was knowing whether an AI agent was performing correctly. Over time I started asking a different question: even if a business knows exactly what went wrong, how quickly can it fix it?</p><p>A single failure can involve engineering, operations, compliance and management. Each team has its own responsibilities, priorities and level of technical understanding. That realisation changed our product.</p></details>
+    <details><summary>A million combinations don’t necessarily make a good game</summary><p>For my Roblox simulator, I wanted over a million possible employee combinations. It sounded impressive on paper. Then I wondered whether a player would care.</p><p>Would hiring one expensive, highly skilled employee instead of three average ones change how someone played? I’d rather create a handful of genuinely difficult decisions than a million combinations that all feel the same.</p></details>
+    <details><summary>I learn best by building</summary><p>When something interests me, my first instinct is to work out whether I can build something around it. Education became educational games. Construction technology became BuildForesee. AI agents became Audge.</p><p>Building something forces me to confront questions I wouldn’t have thought of otherwise.</p></details>
+  </div>
+  <div class="cur"><h2>What I’m curious about</h2><ul>
+    <li><h3>AI agents</h3><p>How they’ll change the way businesses run, and how much we’ll be comfortable delegating.</p></li>
+    <li><h3>Entrepreneurship</h3><p>Business models, underserved markets, and what makes an advantage last.</p></li>
+    <li><h3>Robotics</h3><p>What happens when AI leaves the screen and starts touching the physical world.</p></li>
+    <li><h3>Economics and behavioural psychology</h3><p>How incentives shape decisions, for customers, employees, founders or players in a virtual economy.</p></li>
+    <li><h3>Quantum computing</h3><p>What it could mean for AI, optimisation and the limits of computation.</p></li>
+  </ul><p class="soft" style="margin-top:28px;max-width:none">Away from the desk: kickboxing, fitness, gaming and movies.</p></div>
+</section>
+
+<style>
+#contact{background:var(--sea);padding-bottom:0}
+.say{display:grid;gap:28px 56px;align-items:center}.say svg{width:min(100%,340px);display:block;margin:auto}
+@media(min-width:760px){.say{grid-template-columns:minmax(0,7fr) minmax(0,4fr)}}.say p{margin-top:14px;font-size:18px}
+.mail{display:block;font:800 clamp(28px,5vw,46px)/1.1 Gabarito,sans-serif;margin:26px 0 18px;overflow-wrap:anywhere}
+#still{background:none;border:0;padding:0;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer;margin-left:auto}
+footer{display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between;margin-top:clamp(40px,6vw,72px)!important;padding:20px 0 26px;border-top:2px solid var(--ink)}
+</style>
+<section class="band" id="contact">
+  <div class="say"><div>
+    <h2>Let’s talk</h2>
+    <p>My focus is Audge: growing it into the platform businesses depend on to manage their AI agents.</p>
+    <p>If your company is putting AI agents to work, or you’re a founder, researcher, partner or investor in this space, write to me.</p>
+    <a class="mail" href="mailto:aryan@audge.ai">aryan@audge.ai</a>
+    <div class="acts"><button class="btn main" id="copy" type="button">Copy email</button><a class="btn" href="https://www.linkedin.com/in/aryan-garsund-6ba744318/">LinkedIn</a><a class="btn" href="https://audge.ai/">Audge</a></div>
+  </div><div data-b="next"></div></div>
+  <footer><span>© Aryan Garsund</span><button id="still" type="button">Pause motion</button><a href="#top">Back to the island</a></footer>
+</section>
+<svg id="roll" viewBox="-16 -16 32 32" aria-hidden="true"><g style="fill:none;stroke:#062b36;stroke-width:2"><circle r="14" style="fill:#f4793a"/><path d="M-14 0h28M0 -14v28M-10 -10q8 10 0 20M10 -10q-8 10 0 20"/></g></svg>
+
+<script>
+{
+ document.querySelectorAll('[data-b]').forEach(e=>e.innerHTML=solo(e.dataset.b));
+ const cp=document.getElementById('copy');
+ cp.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('aryan@audge.ai');cp.textContent='Email copied'}catch{cp.textContent='Select the address above to copy'}setTimeout(()=>cp.textContent='Copy email',2200)});
+}
+{ // Motion. Every element rests in its finished state; animation only plays on top of it.
+ const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,city=document.getElementById('city'),roll=document.getElementById('roll'),still=document.getElementById('still');
+ const drop='cubic-bezier(.3,1.5,.5,1)';let paused=false,see=true,clock=0,last=0;
+ // the page's ball rolls along the bottom edge as you scroll
+ const spin=()=>{const m=document.documentElement.scrollHeight-innerHeight,x=(innerWidth-26)*(m?scrollY/m:0);roll.style.transform=`translateX(${x}px)`;roll.firstElementChild.setAttribute('transform',`rotate(${x/11.4*57.3})`)};
+ addEventListener('scroll',spin,{passive:true});addEventListener('resize',spin);spin();
+ if(calm)still.hidden=true;else{
+  // the island goes up one building at a time
+  city.querySelectorAll('.lot>g').forEach((g,i)=>g.animate([{transform:'translateY(-240px)',opacity:0},{opacity:1,offset:.35},{transform:'none',opacity:1}],{duration:750,delay:150+i*130,easing:drop,fill:'backwards'}));
+  city.querySelectorAll('.tag').forEach((g,i)=>g.animate([{transform:'translate(-50%,-60%) scale(0)'},{transform:'translate(-50%,-100%) scale(1)'}],{duration:420,delay:750+i*130,easing:drop,fill:'backwards'}));
+  // each project's building assembles piece by piece when you reach it, and again when you point at it
+  const build=svg=>{const k=[...svg.querySelector('.bits').children];if(k[0].getAnimations().length)return;k.forEach((n,i)=>{if(!n.matches('.stick,.beat,.eye'))n.animate([{transform:'translateY(-46px)',opacity:0},{transform:'none',opacity:1}],{duration:420,delay:i/k.length*900,easing:drop,fill:'backwards'})})};
+  const count=el=>{const y=+el.textContent,t0=performance.now(),f=t=>{const u=Math.min(1,Math.max(0,(t-t0)/800));el.textContent=Math.round(y-(1-u)**3*16);if(u<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);e.target.matches('.yr')?count(e.target):build(e.target)}),{threshold:.35});
+  document.querySelectorAll('[data-b] svg').forEach(v=>{io.observe(v);v.addEventListener('pointerenter',()=>{if(!paused)build(v)})});document.querySelectorAll('.yr').forEach(v=>io.observe(v));
+  // crane, court ball, boat and window lights
+  const jibs=[...document.querySelectorAll('.jib')],balls=[...document.querySelectorAll('.shot')],boat=city.querySelector('.boat'),lights=[...city.querySelectorAll('.w')];let blink=0;
+  const vis=new IntersectionObserver(([e])=>{see=e.isIntersecting});vis.observe(document.getElementById('top'));
+  const tick=t=>{requestAnimationFrame(tick);const dt=Math.min(.05,(t-last)/1000);last=t;if(paused)return;clock+=dt;
+   jibs.forEach(j=>j.setAttribute('d',jib(+j.dataset.x,+j.dataset.y,1.3+Math.sin(clock*.5)*1.1)));
+   if(!see)return;
+   balls.forEach(b=>{const[x,y]=shot(+b.dataset.x,+b.dataset.y,clock/3.4%1);b.setAttribute('cx',x);b.setAttribute('cy',y)});
+   const q=clock*.09+1.1,a=1.57+Math.cos(q)*1.25,dir=Math.sin(q)>0?1:-1;boat.setAttribute('transform',`translate(${(Math.cos(a)*350).toFixed(1)} ${(168+Math.sin(a)*192+Math.sin(clock*2)*2).toFixed(1)}) rotate(${(Math.sin(clock*1.7)*3).toFixed(1)}) scale(${dir} 1)`);
+   if((blink+=dt)>.22){blink=0;lights[Math.random()*lights.length|0].classList.toggle('off')}};
+  requestAnimationFrame(tick);
+  still.addEventListener('click',()=>{paused=!paused;document.documentElement.classList.toggle('paused',paused);still.textContent=paused?'Resume motion':'Pause motion'});
+ }
+}
+{ // Hoops: everything is measured against S, so the shot feels the same at any size
+ const cv=document.getElementById('court'),g=cv.getContext('2d'),say=document.getElementById('say'),now=document.getElementById('now'),bestEl=document.getElementById('best');
+ let W=0,H=0,S=1,col={},ball,aim=null,start=null,live=false,streak=0,best=0,scored=false,rest=0,swish=0,seen=false,clock=0,bits=[],trail=[],last=0,keyA=62,keyP=.62;
+ try{best=+localStorage.getItem('hoops-best')||0}catch{}
+ bestEl.textContent=best;
+ const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+ const v=n=>{cv.style.color=`var(${n})`;return getComputedStyle(cv).color};
+ const rim=()=>({x1:W-124*S,x2:W-70*S,y:H-250*S+(streak>2&&!calm()?Math.sin(clock*1.6)*42*S:0),bx:W-58*S}),floor=()=>H-44*S,rad=()=>14*S,G=()=>1150*S;
+ const place=()=>{const lo=Math.max(46*S,W-640*S),hi=W-(W<520?215:250)*S;ball={x:lo+Math.random()*Math.max(0,hi-lo),y:floor()-rad(),vx:0,vy:0,a:0};live=false;scored=false;aim=null;trail=[]};
+ const size=()=>{const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0);S=Math.min(H/430,W/470);col={ink:v('--ink'),court:v('--court'),shoal:v('--shoal')};place();draw()};
+ const vel=()=>{let x=aim.x*5.6,y=aim.y*5.6;const m=Math.hypot(x,y),mx=1180*S;return m>mx?[x*mx/m,y*mx/m]:[x,y]};
+ const ln=(...p)=>{g.beginPath();p.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.stroke()};
+ function draw(){
+  g.clearRect(0,0,W,H);const r=rim(),f=floor();
+  g.fillStyle=col.shoal;[[.02,150,46],[.1,220,38],[.17,120,60],[.3,180,44],[.38,260,30],[.46,140,58],[.6,200,42],[.7,120,70]].forEach(([x,h,w])=>g.fillRect(x*W,f-h*S,w*S,h*S));
+  g.fillStyle=col.court;g.fillRect(0,f,W,H-f);g.fillStyle=col.ink;g.fillRect(0,f,W,3);
+  g.strokeStyle=col.ink;g.lineCap='round';g.lineWidth=8*S;ln([W-26*S,f],[W-26*S,r.y-30*S],[r.bx,r.y-30*S]);
+  g.fillStyle='#fff';g.fillRect(r.bx-3*S,r.y-88*S,9*S,104*S);
+  if(!live&&aim){const[a,b]=vel();g.fillStyle=col.ink;for(let i=1;i<14;i++){const t=i*.045;g.globalAlpha=1-i/16;g.beginPath();g.arc(ball.x+a*t,ball.y+b*t+G()*t*t/2,3.4*S,0,7);g.fill()}g.globalAlpha=1}
+  const n=swish>0?10*S:0;g.strokeStyle='#fff';g.lineWidth=2*S;for(let i=0;i<5;i++){const t=i/4,x=r.x1+(r.x2-r.x1)*t,m=(r.x1+r.x2)/2;ln([x,r.y],[m+(x-m)*.55,r.y+40*S+n])}ln([r.x1+6*S,r.y+17*S],[r.x2-6*S,r.y+17*S]);
+  trail.forEach(([x,y],i)=>{g.globalAlpha=i/trail.length*.4;g.fillStyle='#fff';g.beginPath();g.arc(x,y,rad()*i/trail.length,0,7);g.fill()});g.globalAlpha=1;
+  g.save();g.translate(ball.x,ball.y);g.rotate(ball.a);g.fillStyle='#f4793a';g.strokeStyle='#062b36';g.lineWidth=2*S;g.beginPath();g.arc(0,0,rad(),0,7);g.fill();g.stroke();ln([-rad(),0],[rad(),0]);g.beginPath();g.arc(-rad()*1.25,0,rad(),-.85,.85);g.moveTo(rad()*.6,-rad()*.75);g.arc(rad()*1.25,0,rad(),Math.PI+.85,Math.PI-.85,true);g.stroke();g.restore();
+  g.strokeStyle='#e0480a';g.lineWidth=5*S;ln([r.x1,r.y],[r.x2+10*S,r.y]);
+  bits.forEach(b=>{g.save();g.translate(b.x,b.y);g.rotate(b.a);g.fillStyle=b.c;g.fillRect(-4*S,-2.5*S,8*S,5*S);g.restore()});
+ }
+ const bump=(px,py)=>{const dx=ball.x-px,dy=ball.y-py,d=Math.hypot(dx,dy),R=rad()+2*S;if(d<R&&d>0){const nx=dx/d,ny=dy/d,k=ball.vx*nx+ball.vy*ny;ball.x=px+nx*R;ball.y=py+ny*R;if(k<0){ball.vx-=1.55*k*nx;ball.vy-=1.55*k*ny}}};
+ function step(t){
+  if(!seen)return;requestAnimationFrame(step);const dt=Math.min(.032,(t-last)/1000||.016);last=t;clock+=dt;swish-=dt;
+  bits=bits.filter(b=>b.y<H+20);bits.forEach(b=>{b.vy+=700*S*dt;b.x+=b.vx*dt;b.y+=b.vy*dt;b.a+=b.s*dt});
+  if(!live){ball.y=floor()-rad()-(aim||start||calm()?0:Math.abs(Math.sin(clock*3.6))*34*S);draw();return}
+  const r=rim();trail.push([ball.x,ball.y]);if(trail.length>16)trail.shift();
+  for(let i=0;i<6;i++){const h=dt/6,py=ball.y;ball.vy+=G()*h;ball.x+=ball.vx*h;ball.y+=ball.vy*h;ball.a+=ball.vx*h/(rad()*3);
+   if(!scored&&py<r.y&&ball.y>=r.y&&ball.x>r.x1&&ball.x<r.x2){scored=true;swish=.35;if(!calm())for(let j=0;j<46;j++)bits.push({x:(r.x1+r.x2)/2,y:r.y,vx:(Math.random()-.5)*520*S,vy:-Math.random()*430*S,a:j,s:(Math.random()-.5)*16,c:['#fff','#ffc531','#ff9c93','#f4793a','#1693a0'][j%5]});streak++;now.textContent=streak;say.textContent=streak>4?`${streak} in a row. You’re hired.`:streak==3&&!calm()?'Three in a row. Now the hoop moves.':streak>1?`${streak} in a row.`:'Good shot.';if(streak>best){best=streak;bestEl.textContent=best;try{localStorage.setItem('hoops-best',best)}catch{}}}
+   bump(r.x1,r.y);bump(r.x2+8*S,r.y);
+   if(ball.y>r.y-90*S&&ball.y<r.y+16*S&&ball.x+rad()>r.bx-3*S&&ball.x<r.bx+6*S&&ball.vx>0){ball.x=r.bx-3*S-rad();ball.vx*=-.55}
+   if(ball.y>floor()-rad()&&ball.vy>0){ball.y=floor()-rad();ball.vy*=-.6;ball.vx*=.75;rest++}}
+  if(rest>2||ball.x<-60||ball.x>W+60){if(!scored){streak=0;now.textContent=0;say.textContent='Missed. New spot, try again.'}place()}
+  draw()}
+ const shoot=()=>{const[a,b]=vel();ball.vx=a;ball.vy=b;aim=null;live=true;rest=0};
+ cv.addEventListener('pointerdown',e=>{if(live)return;try{cv.setPointerCapture(e.pointerId)}catch{}start=[e.clientX,e.clientY];ball.y=floor()-rad()});
+ cv.addEventListener('pointermove',e=>{if(!start)return;aim={x:start[0]-e.clientX,y:start[1]-e.clientY};draw()});
+ cv.addEventListener('pointerup',()=>{if(!start)return;start=null;if(aim&&Math.hypot(aim.x,aim.y)>14)shoot();else{aim=null;draw()}});
+ cv.addEventListener('pointercancel',()=>{start=aim=null;draw()});
+ cv.addEventListener('keydown',e=>{const k=e.key,d={ArrowLeft:[2,0],ArrowRight:[-2,0],ArrowUp:[0,.02],ArrowDown:[0,-.02]}[k];if(!d&&k!==' ')return;e.preventDefault();if(live)return;if(d){keyA=Math.max(20,Math.min(88,keyA+d[0]));keyP=Math.max(.3,Math.min(1,keyP+d[1]))}const p=keyP*1180*S/5.6,a=keyA*Math.PI/180;aim={x:Math.cos(a)*p,y:-Math.sin(a)*p};d?draw():shoot()});
+ const io=new IntersectionObserver(([e])=>{const was=seen;seen=e.isIntersecting;if(seen&&!was){last=performance.now();requestAnimationFrame(step)}});io.observe(cv);
+ const ro=new ResizeObserver(size);ro.observe(cv);
+ const mo=new MutationObserver(size);mo.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});matchMedia('(prefers-color-scheme:dark)').addEventListener('change',size);
+}
+</script>
+</body>
+</html>
